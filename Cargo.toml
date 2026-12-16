@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["protocol", "estimator", "bridge"]
+# The firmware targets thumbv6m-none-eabi and has its own workspace, Cargo.lock and
+# .cargo/config.toml, so `cargo test` from here stays a pure host build.
+exclude = ["firmware"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+protocol = { path = "protocol", package = "temucore-gyro-protocol" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

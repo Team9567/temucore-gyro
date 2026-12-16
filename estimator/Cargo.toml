@@ -1,0 +1,9 @@
+[package]
+name = "temucore-gyro-estimator"
+description = "Gyro bias calibration and yaw integration for the TemuCore gyro firmware, testable on the host."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+protocol = { path = "../protocol", package = "temucore-gyro-protocol" }

@@ -1,0 +1,27 @@
+[package]
+name = "temucore-gyro-bridge"
+description = "Reads the TemuCore gyro over USB serial and publishes its yaw to NetworkTables 4."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "temucore-gyro-bridge"
+path = "src/main.rs"
+
+[dependencies]
+protocol.workspace = true
+anyhow = "1"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+rmp = "0.8"
+rmpv = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "macros", "time", "sync", "io-util", "net", "signal"] }
+tokio-serial = { version = "5", default-features = false }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter", "ansi"] }
+
+[dev-dependencies]
+nix = { version = "0.32", features = ["term", "fs"] }
+tokio = { version = "1", features = ["rt-multi-thread"] }

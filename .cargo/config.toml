@@ -1,0 +1,6 @@
+# The bridge runs on the TemuCore (Raspberry Pi CM5, 64-bit). A static musl build doesn't
+# depend on the image's glibc, and Rust's bundled lld links it without a cross toolchain:
+#   cargo build --release -p temucore-gyro-bridge --target aarch64-unknown-linux-musl
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld", "-C", "link-self-contained=yes"]

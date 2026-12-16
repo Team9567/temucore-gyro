@@ -1,0 +1,10 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+# Double-tap the Nano's reset button (or hold BOOTSEL while plugging in) so it mounts as the
+# RPI-RP2 drive, then `cargo run --release` converts the ELF to UF2 and copies it over.
+runner = "elf2uf2-rs --deploy --verbose"
+# With an SWD debug probe instead:
+# runner = "probe-rs run --chip RP2040"
+rustflags = ["-C", "link-arg=--nmagic", "-C", "link-arg=-Tlink.x", "-C", "link-arg=-Tlink-rp.x"]

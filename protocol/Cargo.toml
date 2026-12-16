@@ -1,0 +1,14 @@
+[package]
+name = "temucore-gyro-protocol"
+description = "Wire protocol between the TemuCore gyro firmware and its bridge: postcard + CRC-16 + COBS."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["derive"] }
+postcard = { version = "1", default-features = false }
+crc = "3"
+
+[dev-dependencies]
+proptest = "1"

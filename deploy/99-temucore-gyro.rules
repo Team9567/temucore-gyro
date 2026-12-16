@@ -1,0 +1,4 @@
+# TemuCore gyro: an Arduino Nano RP2040 Connect running the temucore-gyro firmware.
+# Matched by USB product string, so it doesn't matter which port it's plugged into.
+# ID_MM_DEVICE_IGNORE keeps ModemManager (if installed) from probing it as a modem.
+SUBSYSTEM=="tty", ATTRS{product}=="TemuCore Gyro", SYMLINK+="temucore-gyro", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1"

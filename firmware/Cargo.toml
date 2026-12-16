@@ -1,0 +1,37 @@
+[package]
+name = "temucore-gyro-firmware"
+description = "Arduino Nano RP2040 Connect firmware: LSM6DSOX yaw over USB CDC-ACM."
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "temucore-gyro-firmware"
+test = false
+bench = false
+
+[dependencies]
+protocol = { path = "../protocol", package = "temucore-gyro-protocol" }
+estimator = { path = "../estimator", package = "temucore-gyro-estimator" }
+
+embassy-rp = { version = "0.10", features = ["rp2040", "boot2-at25sf128a", "time-driver", "critical-section-impl"] }
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread"] }
+embassy-time = "0.5"
+embassy-usb = "0.6"
+embassy-sync = "0.9"
+embassy-futures = "0.1"
+cortex-m-rt = "0.7"
+static_cell = "2"
+# thumbv6m has no compare-and-swap; emulate it with critical sections.
+portable-atomic = { version = "1", features = ["critical-section"] }
+panic-halt = "1"
+
+[profile.release]
+debug = 2
+lto = true
+opt-level = "s"
+codegen-units = 1
+
+[profile.dev]
+opt-level = 1

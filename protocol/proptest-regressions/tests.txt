@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc b8057bb08325a70c6ed646c25237dea961277e071475266072eab3bc7dfce4a8 # shrinks to msgs = [Sample(Sample { seq: 0, t_us: 0, yaw_deg: 0.0, rate_dps: 0.0, flags: 0 }), Sample(Sample { seq: 0, t_us: 0, yaw_deg: 0.0, rate_dps: 0.0, flags: 0 }), Sample(Sample { seq: 0, t_us: 0, yaw_deg: 0.0, rate_dps: 0.0, flags: 0 })], pick = Index(17568327689247192016), xor = 1

@@ -1,0 +1,21 @@
+[Unit]
+Description=TemuCore USB gyro bridge (publishes yaw to NetworkTables)
+After=network.target
+# Keep restarting forever; never give up after a burst of failures.
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/local/bin/temucore-gyro-bridge
+User=systemcore
+SupplementaryGroups=dialout
+Restart=always
+RestartSec=1
+Environment=RUST_LOG=info
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
